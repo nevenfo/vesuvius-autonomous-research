@@ -23,4 +23,6 @@ veille `docs/state-of-the-art/`, `watch/reports/`. Log ou sortie volumineuse : `
   lui passer les chemins des preuves et critères, pas ta conclusion.
 - Fait localisé : `rg`/lecture directe. Délégation seulement si le contexte économisé dépasse le handoff :
   code + tests → `code-worker` ; Web → `web-research` ; mémoire → `second-brain` ; balayage large → `Explore`.
+- Expertise pointue : `geometry-specialist`, `ml-specialist`, `papyrology-specialist` (opus) ; leur passer
+  question + chemins ; synthèse et décision restent à toi.
 - Triage de logs : `vesres.digest` (0 token LLM) avant tout modèle. Analyse, créativité, décision : toi.
