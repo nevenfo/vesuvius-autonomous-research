@@ -1,7 +1,6 @@
 ---
 name: scientific-discovery
 description: Générer et trier des idées scientifiques originales pour la lecture des rouleaux Vesuvius — quand un obstacle stagne, qu'une anomalie ou un résultat négatif surprend, qu'une publication ouvre une piste, ou à chaque revue de cycle. Produit des fiches d'idées et l'expérience discriminante minimale, pas des conclusions.
-effort: xhigh
 ---
 # Découverte scientifique
 

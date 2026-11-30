@@ -19,7 +19,7 @@ veille `docs/state-of-the-art/`, `watch/reports/`. Log ou sortie volumineuse : `
 
 ## Aiguillage et modèles
 - Skills `experiment-design`, `scientific-discovery`, `reading-validation` selon leur description.
-- `scientific-reviewer` (opus, xhigh, lecture seule) : avant de conclure une hypothèse, sur anomalie ou découverte ;
+- `scientific-reviewer` (lecture seule) : avant de conclure une hypothèse, sur anomalie ou découverte ;
   lui passer les chemins des preuves et critères, pas ta conclusion.
 - Fait localisé : `rg`/lecture directe. Délégation seulement si le contexte économisé dépasse le handoff :
   code + tests → `code-worker` ; Web → `web-research` ; mémoire → `second-brain` ; balayage large → `Explore`.
