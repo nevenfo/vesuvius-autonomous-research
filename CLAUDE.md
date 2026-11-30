@@ -17,10 +17,7 @@ Tu diriges : choisis l'obstacle, invente ou reprends, exécute, critique, abando
 veille `docs/state-of-the-art/`, `watch/reports/`. Log ou sortie volumineuse : `python -m vesres.digest <fichier>`
 (`--grep` pour un passage) avant toute lecture brute.
 
-## Aiguillage et modèles
-- Skills `experiment-design`, `scientific-discovery`, `reading-validation` selon leur description.
-- `scientific-reviewer` (opus, xhigh, lecture seule) : avant de conclure une hypothèse, sur anomalie ou découverte ;
-  lui passer les chemins des preuves et critères, pas ta conclusion.
+## Aiguillage
 - Fait localisé : `rg`/lecture directe. Délégation seulement si le contexte économisé dépasse le handoff :
   code + tests → `code-worker` ; Web → `web-research` ; mémoire → `second-brain` ; balayage large → `Explore`.
 - Triage de logs : `vesres.digest` (0 token LLM) avant tout modèle. Analyse, créativité, décision : toi.
