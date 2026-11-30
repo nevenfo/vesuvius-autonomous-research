@@ -22,7 +22,7 @@ HERE = Path(__file__).resolve().parent
 REPO = Path(subprocess.check_output(["git", "-C", str(HERE), "rev-parse", "--show-toplevel"], text=True).strip())
 OUT = Path(os.environ.get("STACK_BENCH", Path.home() / "Documents" / "stack-bench"))
 WT_ROOT = Path.home() / "vesuvius-work" / "wt"
-BASE_FLAGS = ["--model", "opus", "--effort", "high", "--output-format", "json", "--max-turns", "40",
+BASE_FLAGS = ["--model", "opus", "--effort", "high", "--output-format", "stream-json", "--verbose", "--max-turns", "40",
               "--no-session-persistence", "--permission-mode", "bypassPermissions",
               "--disallowedTools", "Edit", "Write", "NotebookEdit", "--max-budget-usd", "6"]
 
@@ -47,10 +47,22 @@ def run_one(cfg, wt, task, n, preamble, extra):
     cmd = [shutil.which("claude"), "-p", *BASE_FLAGS, *extra]
     t0 = time.time()
     p = subprocess.run(cmd, input=prompt, cwd=wt, capture_output=True, text=True, encoding="utf-8", timeout=3600)
-    try:
-        data = json.loads(p.stdout)
-    except json.JSONDecodeError:
+    data, tools = None, []
+    for line in p.stdout.splitlines():  # stream-json : événements + résultat final (mêmes champs que json)
+        try:
+            ev = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if ev.get("type") == "result":
+            data = ev
+        for c in (ev.get("message") or {}).get("content") or []:
+            if isinstance(c, dict) and c.get("type") == "tool_use":
+                inp = c.get("input") or {}
+                tools.append(c["name"] + (f":{inp.get('skill') or inp.get('subagent_type') or ''}"
+                                          if c["name"] in ("Skill", "Agent", "Task") else ""))
+    if data is None:
         data = {"is_error": True, "raw_stdout": p.stdout[-4000:], "stderr": p.stderr[-4000:]}
+    data["_tools"] = tools
     data["_bench"] = {"cfg": cfg, "task": task["id"], "trial": n, "wall_s": round(time.time() - t0, 1),
                       "commit": subprocess.check_output(["git", "-C", str(wt), "rev-parse", "HEAD"], text=True).strip(),
                       "extra": extra}

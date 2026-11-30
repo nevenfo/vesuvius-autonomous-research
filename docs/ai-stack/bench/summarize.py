@@ -33,7 +33,8 @@ def load(cfg):
         sa = d.get("subagent_stats") or {}
         rows.append({"task": d["_bench"]["task"], "trial": d["_bench"]["trial"], "err": bool(d.get("is_error")),
                      "cost": d.get("total_cost_usd") or 0, "wall": d["_bench"]["wall_s"], "turns": d.get("num_turns") or 0,
-                     "sub": sa.get("spawned", 0), "sub_types": sa.get("by_type", {}), **t})
+                     "sub": sa.get("spawned", 0), "sub_types": sa.get("by_type", {}),
+                     "skills": sorted({x for x in d.get("_tools", []) if x.startswith(("Skill:", "Agent:", "Task:"))}), **t})
     return rows
 
 
@@ -67,7 +68,7 @@ def main():
                 k = f"{c}/{x['task']}__{x['trial']}"
                 j = js.get(k, {})
                 print(f"{x['task']}#{x['trial']} err={x['err']} in={x['in']:,} out={x['out']:,} ${x['cost']:.2f} "
-                      f"{x['wall']:.0f}s turns={x['turns']} sub={x['sub_types'] or 0} score={j.get('overall', '—')}")
+                      f"{x['wall']:.0f}s turns={x['turns']} sub={x['sub_types'] or 0} {','.join(x['skills'])} score={j.get('overall', '—')}")
 
 
 if __name__ == "__main__":

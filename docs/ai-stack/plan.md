@@ -42,7 +42,7 @@ Banc reproductible `claude -p` sur 10 tâches réelles, grille d'évaluation ave
 A0.
 ### Tâches
 - [x] A1.1 `docs/ai-stack/bench/` : tâches, grille, `run_bench.py`, `judge.py`, `summarize.py`.
-- [ ] A1.2 Baseline A (commit sans stack locale) : 10 tâches, 2 essais.
+- [x] A1.2 Baseline A (commit sans stack locale) : 10 tâches, 2 essais.
 ### Validation
 - `stack-bench/raw/A/*.json` complets ; contexte initial A mesuré par `modelUsage`.
 
