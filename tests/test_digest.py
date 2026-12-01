@@ -47,3 +47,12 @@ def test_grep_context(tmp_path):
 def test_render_is_compact(tmp_path):
     txt = dg.render(dg.digest(_log(tmp_path)))
     assert "loss" in txt and "signature" in txt and len(txt) < 3000
+
+
+def test_profile_reveals_mid_run_collapse(tmp_path):
+    # débit stable à 2,3 it/s puis effondrement à 0,5 au milieu, retour partiel en fin : le profil doit le montrer
+    rates = [2.3] * 40 + [0.5] * 40 + [2.0] * 20
+    log = tmp_path / "train.log"
+    log.write_text("\r".join(f"{i}/100 [00:00<00:00, {r}it/s, loss=0.5]" for i, r in enumerate(rates)), encoding="utf-8")
+    m = dg.digest(log)["metrics"]["it/s"]
+    assert m["profile"] is not None and min(m["profile"]) < 0.6 < 2.2 < max(m["profile"])

@@ -48,6 +48,15 @@ def _trend(vals: list[float]) -> str:
     return "stable" if abs(rel) < 0.02 else ("hausse" if rel > 0 else "baisse") + f" {rel:+.0%}"
 
 
+def _profile(vals: list[float], bins: int = 10) -> list[float] | None:
+    """Moyenne par décile : rend visibles les ruptures en cours de run (effondrement de débit, divergence)."""
+    finite = [v for v in vals if math.isfinite(v)]
+    if len(finite) < 2 * bins:
+        return None
+    n = len(finite)
+    return [sum(c) / len(c) for c in (finite[i * n // bins:(i + 1) * n // bins] for i in range(bins))]
+
+
 def digest(path: Path, max_keys: int = 20) -> dict:
     raw = path.read_bytes()
     text = raw.decode("utf-8", errors="replace")
@@ -76,7 +85,8 @@ def digest(path: Path, max_keys: int = 20) -> dict:
         lo = min(finite, key=lambda p: p[1]) if finite else (None, math.nan)
         hi = max(finite, key=lambda p: p[1]) if finite else (None, math.nan)
         metrics[k] = {"n": len(vals), "first": vals[0], "last": vals[-1], "min": lo[1], "min_at": lo[0],
-                      "max": hi[1], "max_at": hi[0], "nonfinite": len(vals) - len(finite), "trend": _trend(vals)}
+                      "max": hi[1], "max_at": hi[0], "nonfinite": len(vals) - len(finite), "trend": _trend(vals),
+                      "profile": _profile(vals)}
     tail, seen = [], set()
     for r in reversed(recs):  # fin dédupliquée (les barres tqdm se répètent)
         s = _signature(r)
@@ -109,11 +119,13 @@ def render(d: dict) -> str:
         p = d["progress"]
         L.append(f"progression : {p['done']}/{p['total']} (enr. {p['at']})")
     if d["metrics"]:
-        L.append("métriques (n, première → dernière, min@enr, max@enr, tendance) :")
+        L.append("métriques (n, première → dernière, min@enr, max@enr, tendance 1er→dernier décile ; profil = moy./décile) :")
         for k, m in d["metrics"].items():
             nf = f", non finies {m['nonfinite']}" if m["nonfinite"] else ""
             L.append(f"- {k}: n={m['n']}, {m['first']:g} → {m['last']:g}, min {m['min']:g}@{m['min_at']}, "
                      f"max {m['max']:g}@{m['max_at']}, {m['trend']}{nf}")
+            if m.get("profile"):
+                L.append("  profil : " + " ".join(f"{v:.3g}" for v in m["profile"]))
     L.append(f"erreurs/alertes : {d['error_signatures']} signature(s)")
     for e in d["errors"][:15]:
         L.append(f"- ×{e['count']} enr. {e['first']}–{e['last']} : {e['sample']}")
