@@ -41,7 +41,12 @@ def worktree(cfg: str, commit: str) -> Path:
 def run_one(cfg, wt, task, n, preamble, extra):
     dst = OUT / "raw" / cfg / f"{task['id']}__{n}.json"
     if dst.exists():
-        return dst, "skip"
+        if not json.loads(dst.read_text(encoding="utf-8")).get("is_error"):
+            return dst, "skip"
+        # essai en erreur (quota, API) : archivé hors du jugement puis relancé
+        err = dst.parent / "_errors"
+        err.mkdir(exist_ok=True)
+        dst.replace(err / f"{dst.stem}.{int(time.time())}.json")
     dst.parent.mkdir(parents=True, exist_ok=True)
     prompt = f"{preamble}\n\nTâche : {task['prompt']}"
     cmd = [shutil.which("claude"), "-p", *BASE_FLAGS, *extra]
