@@ -1,15 +1,15 @@
 # PROGRESS
 
 ## Phase actuelle
-Phase R (découvertes réelles), branche `ai/phase-d`. Refonte 2026-11-27 (S1, J1, X1) faite ; R1.1, R1.2, R1.4, R1.5 faits.
+Phase R (découvertes réelles), branche `ai/phase-d`. R1.1, R1.2, R1.4, R1.5, R1.6 faits.
 
 ## Tâche actuelle
-R1.6 — orientation locale des patchs EXP-031 à orientation ambiguë (p0, p2, p4, p7).
+R1.7 — classifieur d'orientation locale recalibré, avec contrôle positif indépendant.
 
 ## Dernière tâche validée
-R1.5 / EXP-031 — 9 graines 1218 + out4 : 46,35 cm² uniques, 1,32 h, fidélité médiane 0,71 < 0,85 → **H-036 réfutée** (R0, revue PASS). Aucune lettre candidate sur ≈ 27 cm² orientés nets ; p2/p7 orientation indéterminée (encre ininterprétable), p0/p4 ≈ 30 % de normales opposées. R1.3 non déclenché.
+R1.6 / EXP-032 — cartes de signe par blocs + axe par tranche : **contrôle positif échoué → H-037 indéterminée** (0841 ×3 : majorité 0,87–0,90 < seuil 0,90 ; contrôle par permutation non discriminant sur cartes quasi uniformes). Exploratoire : l'axe par tranche ne lève pas l'ambiguïté de p2/p7 ; p2/p4/p7 34–38 % de blocs ambigus → encre ininterprétable ; p0 à régions cohérentes. Avant : R1.5 / EXP-031, H-036 réfutée (fidélité 0,71 ; 46,35 cm² ; aucune lettre candidate sur ≈ 27 cm² orientés nets).
 Validation :
-- `experiments/EXP-031/results.json`, README §Résultat/§Revue ; inspection privée de la planche (scratchpad, non versionnée) ; `continuity-check.sh` OK.
+- `experiments/EXP-032/results.json` + README §Résultat ; `experiments/EXP-031/results.json` + §Revue ; `continuity-check.sh` OK.
 
 ## Décisions actives
 - Objectif = tout lire, technologie neutre ; métriques pixel = diagnostics ; mesures glyphe (`src/vesres/reading.py`), couverture (`src/vesres/coverage.py`).
@@ -29,8 +29,8 @@ Aucun. Décisions humaines (non bloquantes) : M1.4 e-mail des commits ; envoi de
 
 ## Fichiers / zones utiles
 - `plan.md` (phases X, V, W, P, T, R, Y), `docs/research-review-2026-11-27.md` (§4–7), `docs/hypotheses.md`, `experiments/registry.csv`
-- `experiments/EXP-02{2..9}/`, `experiments/EXP-03{0,1}/`, `src/vesres/{reading,coverage,eval_ink,watch}.py`
-- Runs `vesuvius-work/runs/EXP-0{25,29,30,31}/` (EXP-031 : `p<i>/{seg,an,orientation.txt,fidelity.json,analysis.json}`) (EXP-029 valide : `flip/private/`) (graines, params, logs) ; références privées `vesuvius-work/refs/PHerc1667/`
+- `experiments/EXP-02{2..9}/`, `experiments/EXP-03{0,1,2}/`, `src/vesres/{reading,coverage,eval_ink,watch}.py`
+- Runs `vesuvius-work/runs/EXP-0{25,29,30,31,32}/` (EXP-031 : `p<i>/{seg,an,orientation.txt,fidelity.json,analysis.json}`) (EXP-029 valide : `flip/private/`) (graines, params, logs) ; références privées `vesuvius-work/refs/PHerc1667/`
 
 ## NEXT ACTION
-R1.6 — préenregistrer EXP-032 (skill experiment-design) : carte spatiale du signe de normale avec axe recalculé par tranche z + histogramme |cos| pour p0, p2, p4, p7 d'EXP-031 ; critère écrit avant pour « régions cohérentes » (rendu + inférence par région) vs exclusion ; descriptifs fidélité 4 vx et chevauchements dilatés 26-voisins.
+R1.7 — préenregistrer EXP-033 (skill experiment-design) : choisir un rouleau publié ≠ 0841 avec tifxyz + surface-volume publiés (inventaire `docs/data/corpus_inventory.csv`), fixer seuils de majorité/ambigus sur 0841 ×3 + out4 et un contrôle négatif par décalage spatial, puis contrôle positif indépendant (orientation vérifiée par rendu flip/non-flip vs SV publié) avant d'appliquer `experiments/EXP-032/signmap.py` modifié à p0–p8.

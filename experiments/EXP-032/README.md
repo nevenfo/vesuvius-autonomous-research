@@ -74,3 +74,20 @@ Contrôle positif échoué → arrêt, audit de la formule/axe. Aucun second ess
 ## 10. Veille consultée : 2026-11-30
 villa PR #2449 (`vc_render_tifxyz` : normales de sommet continues pour les couches décalées) — absent de `a7d4f88` ;
 peut affecter le rendu des couches dans les plis : noté comme limite, pas de changement d'outil dans cette EXP.
+
+## Résultat (2026-12-02, `results.json`, préenregistrement b34eda5)
+**Contrôle positif échoué → H-037 indéterminée ; arrêt et audit (§9), aucun second essai sur les seuils.**
+- Contrôle positif : `out4` uniforme (+) ✔ ; les 3 segments 0841 (médianes 0,418–0,434, 83–85 % > 0 : valeurs
+  d'EXP-030 reproduites, axe = centre du volume 3851,5) ont 16–18 % de blocs ambigus et une majorité de 0,87–0,90
+  (< 0,90) → non « uniformes » ; couverture par régions 0,97–0,98 mais le contrôle par permutation ne passe pas
+  (0–2,5 % des permutations sous 0,80) → « indéterminé (contrôle négatif) ».
+- Audit : (1) le seuil de majorité 0,90 est au-dessus de ce que donnent des segments publiés réputés bons ;
+  (2) le contrôle négatif par permutation ne peut pas discriminer une carte dominée par un signe (une permutation
+  garde de grandes composantes) — il n'est informatif que pour des cartes mixtes. Défaut de **méthode**, pas de donnée.
+- Exploratoire (non concluant, contrôle échoué) : l'axe par tranche bouge de ≈ 200 à 560 vx selon z
+  (z3 ≈ 750 : 4048, 3739 ; ≈ 1450 : 4248, 3962 ; ≈ 2150 : 3700, 3620) mais ne lève pas l'ambiguïté : p2 −0,034,
+  p7 0,237 (< 0,30) → la partie (a) serait fausse pour les deux. p2, p4, p7 ont 34–38 % de blocs ambigus (normale
+  presque perpendiculaire au rayon : saut ou croisement de feuillet, ou écrasement probable) ; p0 a des régions de
+  signe cohérentes (permutations 100 % sous le seuil).
+- Conséquence opérationnelle (prudente, indépendante d'H-037) : l'encre de p2, p4, p7 reste ininterprétable ;
+  p0 n'est interprétable qu'après rendu par région.
