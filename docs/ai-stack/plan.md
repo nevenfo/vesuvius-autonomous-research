@@ -16,11 +16,11 @@ scientifique, contexte plus pertinent, moins de tokens totaux — mesurés par b
 - Aucune capacité P2 conservée sans bénéfice mesuré ; aucune permission élargie.
 
 ## Critères globaux de réussite
-- [ ] G1 Audit + baseline A mesurés (A0, A1).
-- [ ] G2 P0 en place et validé (B1–B3).
-- [ ] G3 P1 en place et validé (C1–C3).
-- [ ] G4 P2 évalué, variantes utiles seules retenues (D1).
-- [ ] G5 Benchmark A/B/C/D documenté, gains/régressions/limites explicites (E1).
+- [x] G1 Audit + baseline A mesurés (A0, A1).
+- [x] G2 P0 en place et validé (B1–B3).
+- [x] G3 P1 en place et validé (C1–C3).
+- [x] G4 P2 évalué, variantes utiles seules retenues (D1).
+- [x] G5 Benchmark A/B/C/D documenté, gains/régressions/limites explicites (E1).
 - [ ] G6 Fusion dans `ai/phase-d`, Second Brain, reprise scientifique vérifiée (E2).
 
 # Phase A — Audit et baseline
@@ -87,11 +87,12 @@ B1.
 ### Dépendances
 B1.
 ### Tâches
-- [ ] C1.1 `experiment-design` (préenregistrement, anti-modification des critères).
-- [ ] C1.2 `scientific-discovery` (réutilise `research-loop.md` §6).
-- [ ] C1.3 `reading-validation` (réutilise `reading-evaluation.md`, `independence.md`, `coverage.md`).
+- [x] C1.1 `experiment-design` (préenregistrement, anti-modification des critères).
+- [x] C1.2 `scientific-discovery` (réutilise `research-loop.md` §6).
+- [x] C1.3 `reading-validation` (réutilise `reading-evaluation.md`, `independence.md`, `coverage.md`).
 ### Validation
 - Chaque skill invoqué dans le benchmark C sur sa tâche ; descriptions < 1 536 caractères.
+- Résultat : invocations C 2/10 (T03, T09), C1 systématiques (T03, T05, T09) ; C vs A +0,75 ; C1 sans gain → C retenu.
 
 ## C2 — Agent scientific-reviewer
 ### Objectif
@@ -99,9 +100,10 @@ Revue adverse indépendante, lecture seule, sans CLAUDE.md du directeur.
 ### Dépendances
 C1.
 ### Tâches
-- [ ] C2.1 `.claude/agents/scientific-reviewer.md`.
+- [x] C2.1 `.claude/agents/scientific-reviewer.md`.
 ### Validation
 - Tâche « défaut dans une conclusion » : défauts plantés détectés (benchmark C ≥ A).
+- Résultat : jamais invoqué spontanément ; invoqué (C1r) +0,88 [+0,25 ; +1,50] vs C → déclencheur par règle à chemins.
 
 ## C3 — Sélection des modèles
 ### Objectif
@@ -109,7 +111,7 @@ Modèle proportionné à la tâche avec les modèles réellement accessibles.
 ### Dépendances
 A0.
 ### Tâches
-- [ ] C3.1 Modèles par agent/skill + règle dans `CLAUDE.md` ; effet isolé (variante C sans/avec).
+- [x] C3.1 Modèles par agent/skill + règle dans `CLAUDE.md` ; effet isolé (variante C sans/avec).
 ### Validation
 - `modelUsage` par modèle dans le benchmark ; qualité non dégradée.
 
@@ -121,7 +123,7 @@ Comparer exécution directe, skill et agent pour chaque spécialité ; ne garder
 ### Dépendances
 C1, C2, A1.
 ### Tâches
-- [ ] D1.1 Variantes candidates sur tâches T7/T8/T9 ; décision consignée.
+- [x] D1.1 Variantes candidates sur tâches T7/T8/T9 ; décision consignée.
 ### Validation
 - Scores juge + tokens totaux D vs C sur T7–T9.
 
@@ -133,8 +135,8 @@ A/B/C/D mêmes conditions, juge aveugle, gains et régressions explicites.
 ### Dépendances
 B1–B3, C1–C3, D1.
 ### Tâches
-- [ ] E1.1 Exécution B, C, D (+ essais répétés).
-- [ ] E1.2 Jugement aveugle, synthèse `docs/ai-stack/benchmark.md`, corrections éventuelles.
+- [x] E1.1 Exécution B, C, D (+ essais répétés).
+- [x] E1.2 Jugement aveugle, synthèse `docs/ai-stack/benchmark.md`, corrections éventuelles.
 ### Validation
 - `docs/ai-stack/benchmark.md` avec mesures réelles et limites.
 

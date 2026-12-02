@@ -64,12 +64,20 @@ def judge_task(task, items, seed):
            "--output-format", "json", "--max-turns", "1", "--no-session-persistence"]
     cwd = OUT / "judge"
     cwd.mkdir(parents=True, exist_ok=True)
-    p = subprocess.run(cmd, input="\n".join(parts), cwd=cwd, capture_output=True, text=True, encoding="utf-8", timeout=1800)
-    res = json.loads(p.stdout)
-    m = re.search(r"\[.*\]", res["result"], re.S)
-    rows = json.loads(m.group(0))
-    usage = res.get("modelUsage", {})
-    return {labels[r["label"]]: r for r in rows if r.get("label") in labels}, usage
+    for attempt in range(3):  # réponse sans JSON exploitable (troncature, 429) : archivée puis rejouée
+        p = subprocess.run(cmd, input="\n".join(parts), cwd=cwd, capture_output=True, text=True, encoding="utf-8",
+                           timeout=1800)
+        try:
+            res = json.loads(p.stdout)
+            m = re.search(r"\[.*\]", res.get("result") or "", re.S)
+            rows = json.loads(m.group(0))
+        except (json.JSONDecodeError, AttributeError) as e:
+            (cwd / f"_fail_{task['id']}_{seed}_{attempt}.txt").write_text(
+                f"{e!r}\nSTDOUT:\n{p.stdout}\nSTDERR:\n{p.stderr}", encoding="utf-8")
+            continue
+        usage = res.get("modelUsage", {})
+        return {labels[r["label"]]: r for r in rows if r.get("label") in labels}, usage
+    raise RuntimeError(f"juge : 3 échecs sur {task['id']} (voir {cwd}/_fail_*)")
 
 
 def main():
