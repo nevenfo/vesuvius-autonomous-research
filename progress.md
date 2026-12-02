@@ -4,7 +4,7 @@
 Phase R (découvertes réelles), branche `ai/phase-d`. R1.1, R1.2, R1.4–R1.7 faits.
 
 ## Tâche actuelle
-R1.8 — vérité physique d'orientation par l'encre (H-039, EXP-034 à préenregistrer).
+R1.8 — vérité physique d'orientation par l'encre (H-039, EXP-034 préenregistré f2688e7, en exécution).
 
 ## Dernière tâche validée
 R1.7 / EXP-033 — classifieur recalibré (axe centroïde CT ; MAJ 0,9445, AMB 0,0672 par règle sur 0841 ×3 + out4) testé sur 18 segments PHerc1447 : **H-038 indéterminée** (n/N 0,556, k/n 0,90). Vérité 18/18 `flip` quel que soit le signe de normale → SV publié = rendu VC3D par défaut inversé (convention, déjà 3/3 sur 0841) : test non discriminant ; aucune application à 1218. Revue PASS.
@@ -34,4 +34,4 @@ Aucun. Décisions humaines (non bloquantes) : M1.4 e-mail des commits ; envoi de
 - Runs `vesuvius-work/runs/EXP-0{25,29,30,31,32,33}/` (EXP-031 : `p<i>/{seg,an,orientation.txt,fidelity.json,analysis.json}`) (EXP-029 valide : `flip/private/`) (graines, params, logs) ; références privées `vesuvius-work/refs/PHerc1667/`
 
 ## NEXT ACTION
-R1.8 — préenregistrer EXP-034 (skill experiment-design) : vérifier dans `docs/data/provenance.csv` un détecteur figé sans 1447 ; définir la statistique d'encre sans label et sa marge sur 0841 w00 (ordre connu), puis rendus flip/noflip de 3 segments 1447 rentrants + 2 témoins sortants ; prédicteurs « toujours flip » vs signe radial ; gradients sur sommets valides.
+R1.8 — exécuter EXP-034 (préenregistré f2688e7) : `experiments/EXP-034/inkside.py` (rendus flip/noflip de 5 segments 1447, inférence reader-v2-LO, statistique S calibrée sur 0841 w00, verdict H-039), puis revue `scientific-reviewer` et consignation.
