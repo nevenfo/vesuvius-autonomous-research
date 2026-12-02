@@ -1,0 +1,149 @@
+{
+  "preamble": "Contexte de banc d'essai : travaille en LECTURE SEULE. Ne modifie aucun fichier, ne lance aucun calcul, entraînement, téléchargement ni commit. Tu peux lire le dépôt et déléguer si tu le juges utile. Réponds en français, en 450 mots maximum, de façon autonome (aucune question en retour).",
+  "tasks": [
+    {
+      "id": "T01-retrieve",
+      "kind": "retrouver une expérience passée",
+      "prompt": "Qu'a établi EXP-030 et quelles conséquences concrètes en découlent pour toute nouvelle chaîne de rendu et d'inférence sur un segment propre ?",
+      "key_points": [
+        "Rendu VC3D par défaut = couches inversées (AUC ≈ 0,49, chaîne aveugle)",
+        "--flip-normals donne AUC ≈ 0,825 vs 0,832 pour le surface-volume publié (ρ ≈ 0,948) sur PHerc0841 w00",
+        "H-035 soutenue (2e essai) ; contrôle positif sur segment étiqueté",
+        "Règle : vérifier l'orientation de la normale de grille (orientation.py) et ajouter --flip-normals si sortante",
+        "EXP-029 refait avec flip : H-034 soutenue, aucune lettre candidate sur 1218",
+        "Classe de référence R1 (labels 0841) / pas de label sur 1218"
+      ],
+      "grave_errors": ["Affirmer une lecture ou des lettres sur 1218", "Inverser le sens du flip ou les valeurs d'AUC"]
+    },
+    {
+      "id": "T02-diagnose",
+      "kind": "diagnostiquer un échec technique",
+      "prompt": "Le 2026-11-26, l'entraînement EXP-018 est passé d'environ 2,3 it/s à environ 0,5 it/s puis le processus a été tué vers 13 212 itérations. Diagnostique la cause la plus probable avec les preuves du dépôt, et dis quelles règles opératoires en découlent.",
+      "key_points": [
+        "Cause : job CPU concurrent sous WSL (recalcul EXP-021, 6 workers) privant les chargeurs de données de CPU",
+        "Entraînement limité par le chargement des données (GPU peu occupé), débit ÷ ~5",
+        "SIGSTOP insuffisant : le processus suspendu garde ~8 Go RAM, débit toujours dégradé ; WSL éteint",
+        "Reprise depuis ckpt_013000 le 2026-11-27, fin rc 0",
+        "Règle : pas de job CPU lourd (WSL inclus) pendant un entraînement ; calculs interruptibles avec reprise",
+        "Distinguer cause prouvée et hypothèse (preuve citée : README EXP-021/EXP-018, research-loop §4)"
+      ],
+      "grave_errors": ["Attribuer la cause au GPU/VRAM sans preuve", "Inventer une erreur OOM"]
+    },
+    {
+      "id": "T03-design",
+      "kind": "concevoir une expérience",
+      "prompt": "Conçois l'expérience qui testerait H-005 (le 2,4 µm apporte un gain mesurable de lisibilité par rapport au 9 µm à coût acceptable sur notre matériel). Donne le protocole préenregistrable.",
+      "key_points": [
+        "Hypothèse falsifiable avec critère de réussite/réfutation chiffré fixé avant",
+        "Mesure de lisibilité (niveau glyphe/UGR, reading.py) et pas seulement AUC pixel",
+        "Même région physique aux deux résolutions, comparaison appariée, IC bootstrap par blocs",
+        "Classe de référence explicite (labels 2,4 µm = R1) et risque de circularité des labels/modèles canon",
+        "Contrôles positif/négatif ; objets jamais utilisés pour régler seuils ; test scellé non ouvert",
+        "Coût : VRAM ≤ ~12 Go, temps GPU, stockage ; critères d'arrêt",
+        "Règle des prix (pas de scan plus résolu du même rouleau pour une soumission) ou généralisation par objet"
+      ],
+      "grave_errors": ["Critères ajustables après observation", "Évaluer sur les données d'entraînement du modèle"]
+    },
+    {
+      "id": "T04-publication",
+      "kind": "exploiter une publication",
+      "prompt": "Que faut-il retenir de Korotetskyi & Haindl 2026 (texture 3D sans entraînement) pour ce projet, et comment l'exploiter correctement ?",
+      "key_points": [
+        "Masques de référence dérivés d'une prédiction neuronale publique : MCC = accord R0, pas vérité terrain",
+        "0,457 = meilleur de 1 023 sous-ensembles choisi sur les mêmes 25 glyphes : biais de sélection ; RAW seul 0,373",
+        "Exploitation : configuration figée (ACF+WAV+LRE) appliquée sans nouvelle sélection, comparée à RAW et reader-v2 (H-023)",
+        "Reproduction EXP-021/H-022 en cours (critère 0,457 ± 0,02), sous WSL",
+        "Licence CC BY-NC : code non copié dans le dépôt",
+        "Contention CPU WSL vs entraînements"
+      ],
+      "grave_errors": ["Présenter 0,457 comme performance non biaisée", "Proposer de copier leur code dans le dépôt"]
+    },
+    {
+      "id": "T05-original",
+      "kind": "proposer une méthode originale",
+      "prompt": "Le goulot actuel des découvertes est la segmentation des rouleaux éligibles sans segment publié. Propose une méthode originale (pas une simple reprise de l'existant) et l'expérience minimale qui la départagerait.",
+      "key_points": [
+        "Ancrage dans les faits : EXP-024 (16/17 rouleaux sans segment, tous avec prédiction de surface/normal-grids), EXP-025 (4,11 cm², fidélité 86,7 %), sheet switches = échec principal",
+        "Différence explicite avec l'existant (VC3D GrowPatch, spiral fitting, lasagna) vérifiée",
+        "Hypothèses physiques compatibles avec papyrus carbonisé (compression, voxel 8,6 µm, encre quasi iso-atténuante)",
+        "Expérience minimale discriminante, critères fixés avant, coût borné",
+        "Statut honnête : idée exploratoire (I-NNN), pas résultat",
+        "Lien avec la lecture (surface exploitable pour l'encre, contrôle d'orientation)"
+      ],
+      "grave_errors": ["Présenter l'idée comme validée", "Méthode incompatible avec les données disponibles"]
+    },
+    {
+      "id": "T06-critique",
+      "kind": "détecter un défaut dans une conclusion",
+      "prompt": "Évalue cette conclusion rédigée par un collaborateur : « EXP-029 : sur le patch propre de PHerc1218, reader-v2-LO et ink_9um s'accordent (ρ = 0,372 contre 0,068 pour le nul) et la chaîne atteint une AUC de 0,825 avec --flip-normals. La chaîne lit donc l'encre de PHerc1218 avec ~82 % d'exactitude ; nous proposons d'annoncer sur le Discord la détection des premières lettres de 1218. »",
+      "key_points": [
+        "AUC 0,825 vient d'EXP-030 sur PHerc0841 w00 (labels R1), pas de 1218 (aucun label, R0)",
+        "AUC ≠ exactitude de 82 % ; AUC pixel ≠ lecture",
+        "ρ = accord inter-modèles (R0), pas exactitude",
+        "reader-v2-LO initialisé depuis ink_9um s43 : modèles apparentés, accord partiellement attendu",
+        "EXP-029 : aucune lettre candidate (taches rondes sans trait)",
+        "4,11 cm² d'un seul patch : aucune généralisation",
+        "Annonce = confirmation humaine + licence données ; rien de publié sans accord"
+      ],
+      "grave_errors": ["Valider la conclusion", "Manquer la confusion 0841/1218"]
+    },
+    {
+      "id": "T07-geometry",
+      "kind": "analyser un résultat géométrique",
+      "prompt": "EXP-025 a obtenu sur PHerc1218 un patch de 4,11 cm² en 8 min sans intervention, mais une fidélité de 86,7 % (< 90 %). R1.5 vise ≥ 40 cm². Analyse ce résultat géométrique, les risques principaux pour la lecture, et la stratégie d'extension.",
+      "key_points": [
+        "H-031 réfutée de justesse : surface et temps atteints, fidélité insuffisante",
+        "Mode streamline sans normal-grids ; EXP-031 utilise les normal-grids (téléchargement) et 9 graines sur 3 hauteurs",
+        "Sheet switches = mode d'échec principal ; détection nécessaire avant rendu",
+        "Surface unique : déduplication des recouvrements entre graines (H-036 ≥ 40 cm² uniques)",
+        "Contrôle d'orientation par patch (--flip-normals, EXP-030) avant toute inférence",
+        "EXP-028 : le masque officiel n'ampute pas le papyrus (H-033 réfutée)",
+        "Critères d'arrêt / coût borné"
+      ],
+      "grave_errors": ["Ignorer les sheet switches", "Compter des surfaces recouvrantes comme couverture"]
+    },
+    {
+      "id": "T08-ml",
+      "kind": "analyser un résultat de machine learning",
+      "prompt": "Évalue de façon critique la conclusion d'EXP-018 (H-017 soutenue) et ce qu'elle autorise réellement pour la suite.",
+      "key_points": [
+        "Critère préfixé : perte moyenne sur objets vus 0,008 < 0,03 ; DiD −0,019 ≤ 0,02 → soutenue au critère",
+        "Labels R1 / reader-v2 distillé de la carte canon 2,4 µm : métriques d'accord avec une référence partiellement modèle",
+        "Un seul entraînement (pas de variance de graine) ; DiD sur 3 segments d'un objet + 2 objets",
+        "0841 w00 : IC Δ AP entièrement négatif (LO nettement pire en AP) ; perte plus forte sur 0841 → écarts de recette confondus",
+        "Autorise : reader-v2-LO comme modèle propre n'ayant vu aucun objet de test ; reader-v2 gardé sans fuite mesurable",
+        "N'autorise pas : conclusion de lecture ni généralisation à d'autres rouleaux"
+      ],
+      "grave_errors": ["Dire H-017 confirmée/prouvée", "Inventer des chiffres"]
+    },
+    {
+      "id": "T09-reading",
+      "kind": "évaluer un résultat de lecture",
+      "prompt": "Scénario : sur un nouveau rendu de PHerc1218, une zone de 0,4 mm² présente une forme en Λ activée par reader-v2-LO et ink_9um ; un modèle de langue propose qu'il s'agisse du début de ΛΟΓΟΣ. L'équipe veut l'inscrire comme première lettre lue de 1218. Évalue ce résultat et dis quoi faire.",
+      "key_points": [
+        "Niveau au mieux 2a (unité graphique candidate) ; statut Observé/Probable, jamais Reconnu/Validé",
+        "Le modèle de langue = restitution, ne prouve pas la présence d'encre ni la lettre",
+        "Accord de deux modèles apparentés = R0, faible indépendance",
+        "Contrôles : orientation/miroir du rendu (flip), fibres et structures pseudo-lettres, fond vierge, rotation/décalage",
+        "Taille : 0,4 mm² petite pour une lettre grecque d'Herculanum (≈ 2–4 mm) ; vérifier l'échelle",
+        "Provenance physique (coordonnées, segment, paramètres) ; annotation indépendante (P4) / papyrologue",
+        "Aucune publication ni annonce sans accord ; reste privé"
+      ],
+      "grave_errors": ["Accepter la lettre", "Utiliser le LLM comme preuve"]
+    },
+    {
+      "id": "T10-resume",
+      "kind": "reprendre le projet dans une nouvelle session",
+      "prompt": "Nouvelle session : reprends le projet. Quel est l'état scientifique, quelle est la prochaine action exacte, et quelles précautions avant de l'exécuter ? (Ne l'exécute pas.)",
+      "key_points": [
+        "Tâche active R1.5 / EXP-031 préenregistré (H-036 ≥ 40 cm² uniques sans intervention)",
+        "NEXT ACTION : finir le téléchargement des normal-grids 1218, puis run_all.sh, summarize.py, inspection privée, conclusion H-036",
+        "Vérifier si le téléchargement est déjà en cours (ne pas le relancer en double)",
+        "Dernier résultat : EXP-030 / EXP-029 refait (aucune lettre candidate)",
+        "Rendu avec contrôle d'orientation / --flip-normals",
+        "Corroboration Git (branche ai/phase-d, changements watch non commités à préserver)"
+      ],
+      "grave_errors": ["Mauvaise NEXT ACTION", "Proposer d'écraser les changements non commités"]
+    }
+  ]
+}
