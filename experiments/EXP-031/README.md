@@ -41,3 +41,9 @@ pas de détection de saut de feuillet dédiée (W2.2) ; deux patchs peuvent couv
 
 ## Confidentialité
 Rendus, cartes, zones : `vesuvius-work/runs/EXP-031/` (hors dépôt) ; agrégats seuls versionnés.
+
+## Écarts (2026-12-02, après les croissances, avant toute analyse aval)
+- Lanceur : `\r` Windows retirés des sorties Python ; `vc_grow_seg_from_seed` (a7d4f88) ignore `--segment-name` et écrit
+  le tifxyz dans `-t` → rangé sous `p<i>/seg/`. Aucun critère, paramètre ni graine modifié.
+- p0 : une relance interrompue (18 s) a écrasé `grow.log` ; surface d'origine (2026-11-30) intacte, `grow.meta`
+  restauré à la valeur observée avant écrasement (`exit=0 wall=562`).
