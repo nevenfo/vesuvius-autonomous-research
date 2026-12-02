@@ -21,7 +21,7 @@ scientifique, contexte plus pertinent, moins de tokens totaux — mesurés par b
 - [x] G3 P1 en place et validé (C1–C3).
 - [x] G4 P2 évalué, variantes utiles seules retenues (D1).
 - [x] G5 Benchmark A/B/C/D documenté, gains/régressions/limites explicites (E1).
-- [ ] G6 Fusion dans `ai/phase-d`, Second Brain, reprise scientifique vérifiée (E2).
+- [x] G6 Fusion dans `ai/phase-d`, Second Brain, reprise scientifique vérifiée (E2).
 
 # Phase A — Audit et baseline
 
@@ -146,8 +146,19 @@ Rendre la stack active sur la branche scientifique sans perturber la recherche.
 ### Dépendances
 E1.
 ### Tâches
-- [ ] E2.1 Fusion `ai/science-stack` → `ai/phase-d` (chemins disjoints), push.
-- [ ] E2.2 Page Second Brain (décisions durables).
-- [ ] E2.3 Reprise vérifiée : session neuve sur le dépôt retrouve la `NEXT ACTION` scientifique.
+- [x] E2.1 Fusion `ai/science-stack` → `ai/phase-d` (chemins disjoints), push.
+- [x] E2.2 Page Second Brain (décisions durables).
+- [x] E2.3 Reprise vérifiée : session neuve sur le dépôt retrouve la `NEXT ACTION` scientifique.
 ### Validation
 - `git log ai/phase-d` contient la fusion ; test de reprise `claude -p` conforme.
+- Résultat : fusion `a7fae83` ; source Second Brain `raw/inbox/2026-12-02_15-00-00__claude__decisions-stack-ia-vesuvius.md` ; reprise 2026-12-02 : NEXT ACTION R1.5 retrouvée, règle `experiments.md` chargée et appliquée.
+
+## E3 — Suivi en usage réel
+### Objectif
+Vérifier en recherche réelle ce que le banc en lecture seule n'a pas mesuré (déclencheur du reviewer, boucle longue).
+### Dépendances
+E2.
+### Tâches
+- [ ] E3.1 Première conclusion d'hypothèse après fusion (EXP-031/H-036) : reviewer invoqué via la règle, verdict consigné.
+### Validation
+- README de l'EXP contient le verdict du reviewer ; observation ajoutée à `benchmark.md`.

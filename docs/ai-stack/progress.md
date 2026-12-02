@@ -1,25 +1,22 @@
 # PROGRESS
 
 ## Phase actuelle
-Phase E — fusion et reprise (benchmark A/B/C/D terminé et documenté).
+Chantier clos : stack IA locale active sur `ai/phase-d` (fusion `a7fae83`).
 
 ## Tâche actuelle
-E2.1 — fusion `ai/science-stack` → `ai/phase-d`.
+Aucune (maintenance seulement sur preuve nouvelle).
 
 ## Dernière tâche validée
-E1.2 — jugement aveugle complet (10 tâches, 9 configurations, 2 passes) ; synthèse `docs/ai-stack/benchmark.md`.
+E2.3 — reprise en session neuve (`claude -p`, 2026-12-02) : NEXT ACTION scientifique R1.5 retrouvée ; règle
+`.claude/rules/experiments.md` chargée à la lecture de `docs/hypotheses.md` et appliquée.
 Validation :
-- `python docs/ai-stack/bench/compare.py A B C C1` et `compare.py C C0 C1 C1r D1 D1f D2` ; `pytest tests -m "not network"` 37 verts.
+- `pytest tests -m "not network"` 37 verts ; `continuity-check.sh .` et `docs/ai-stack` OK ; `benchmark.md`.
 
 ## Décisions actives
-- Configuration retenue D = C (P0 + P1) ; aucun spécialiste P2 ; C1 rejeté ; reviewer déclenché par
-  `.claude/rules/experiments.md` (statuts soutenue/réfutée/confirmée, lecture candidate).
-- Worktree `~/vesuvius-work/wt/stack` (branche `ai/science-stack`) ; Git sur worktrees locaux :
-  `GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0=*`.
-- Variantes du banc conservées sur `bench-*` ; sorties brutes `~/Documents/stack-bench/` (hors dépôt public).
-- Incohérence projet relevée : `registry.csv` EXP-030 = R2 vs `independence.md` §2 → tâche scientifique Q1.1.
-- `docs/data/provenance.csv` sans l'arête reader-v2-LO `initialized_from` ink_9um s43 (EXP-018) → idem Q1.1.
-- fable exclu (crédits payants).
+- Configuration retenue = C (P0 + P1) ; aucun spécialiste P2 (variantes sur `bench-D1`, `bench-D2`) ; C1 rejeté.
+- Rollback : `git revert -m 1 a7fae83` (ou supprimer `CLAUDE.md`, `.claude/`) ; branche `ai/science-stack` conservée.
+- Réévaluer P2 seulement si une tâche réelle montre un manque d'expertise que les protocoles ne couvrent pas.
+- Sorties brutes du banc hors dépôt : `~/Documents/stack-bench/` ; worktrees `~/vesuvius-work/wt/` supprimables.
 
 ## Blocage actif
 Aucun.
@@ -28,4 +25,4 @@ Aucun.
 `docs/ai-stack/{plan,audit,benchmark}.md`, `docs/ai-stack/bench/`, `CLAUDE.md`, `.claude/`, `src/vesres/digest.py`.
 
 ## NEXT ACTION
-E2.1 — fusionner `ai/science-stack` dans `ai/phase-d` sans toucher aux changements non commités d'EXP-031, ajouter Q1.1 au plan scientifique, pousser, puis E2.2.
+E3.1 — à la prochaine conclusion d'hypothèse (EXP-031/H-036), vérifier que `scientific-reviewer` est invoqué via la règle et consigner son effet dans `benchmark.md`.
