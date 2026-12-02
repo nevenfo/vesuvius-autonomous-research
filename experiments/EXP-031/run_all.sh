@@ -14,8 +14,12 @@ RUN=$W/runs/EXP-031
 AXIS_Y=4252; AXIS_X=3943   # centroïde de la prédiction (EXP-025 seed2.json, niveau 3 × 8)
 cd "$RUN"
 for i in $(seq "${1:-0}" "${2:-8}"); do
-  read -r x y z < <($PY -c "import json;s=json.load(open('seeds.json'))['seeds'][$i];print(s['x'],s['y'],s['z'])")
+  read -r x y z < <($PY -c "import json;s=json.load(open('seeds.json'))['seeds'][$i];print(s['x'],s['y'],s['z'])" | tr -d '\r')
   P=$RUN/p$i; mkdir -p "$P"
+  # vc_grow_seg_from_seed (a7d4f88) ignore --segment-name et écrit le tifxyz dans -t : on le range sous seg/
+  if [ ! -f "$P/seg/meta.json" ] && [ -f "$P/meta.json" ]; then
+    mkdir -p "$P/seg" && mv "$P/meta.json" "$P/x.tif" "$P/y.tif" "$P/z.tif" "$P/seg/" && { [ -f "$P/generations.tif" ] && mv "$P/generations.tif" "$P/seg/" || true; }
+  fi
   if [ ! -f "$P/seg/meta.json" ]; then
     s=$(date +%s)
     timeout 1200 "$BIN/vc_grow_seg_from_seed.exe" -v "$VOL" -t "$P" --segment-name seg -p "$R/experiments/EXP-025/params4.json" -s $x $y $z --rng-seed 0 > "$P/grow.log" 2>&1
@@ -23,7 +27,7 @@ for i in $(seq "${1:-0}" "${2:-8}"); do
   fi
   [ -f "$P/seg/meta.json" ] || { echo "p$i: pas de surface ($(cat "$P/grow.meta"))"; continue; }
   $PY -I "$R/experiments/EXP-025/fidelity.py" "$P/seg" "$PRED" "$P/fidelity.json" > /dev/null 2>&1
-  o=$($PY -I "$R/experiments/EXP-030/orientation.py" "$P/seg" $AXIS_Y $AXIS_X 2>&1 | tail -1)
+  o=$($PY -I "$R/experiments/EXP-030/orientation.py" "$P/seg" $AXIS_Y $AXIS_X 2>&1 | tail -1 | tr -d '\r')
   echo "$o" > "$P/orientation.txt"
   med=$(echo "$o" | sed -n 's/.*median \(-\?[0-9.]*\).*/\1/p')
   FLIP=""; awk "BEGIN{exit !($med > 0)}" && FLIP="--flip-normals"
