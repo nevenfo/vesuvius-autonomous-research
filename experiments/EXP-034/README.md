@@ -70,3 +70,24 @@ Contrôle positif échoué → arrêt, audit de la statistique ; aucun second es
 ## 10. Veille consultée : 2026-11-30
 Aucune publication nouvelle sur l'orientation des segments ; PR villa #2449 (normales continues) non intégrée à
 `a7d4f88`, sans effet attendu sur l'ordre global des couches.
+
+## Résultat (2026-12-02, `results.json`, préenregistrement f2688e7)
+**Contrôle positif échoué → H-039 indéterminée ; arrêt et audit (§9), aucun second essai sur ρ ou le plancher.**
+| Objet | S_noflip | S_flip | ρ | Décision |
+|---|---|---|---|---|
+| 0841 w00 (calibration) | 87,24 | 115,60 | 1,325 | indéterminé (attendu `flip`) |
+| R `…164303733` | 34,53 | 63,57 | 1,84 | indéterminé (plancher) |
+| R `…164121265` | 39,47 | 74,63 | 1,89 | indéterminé (plancher) |
+| R `…163549332` | 25,31 | 79,24 | 3,13 | indéterminé (plancher) |
+| T `…160748721` | 24,14 | 50,58 | 2,10 | indéterminé (plancher) |
+| T `…161324419` | 33,89 | 35,82 | 1,06 | indéterminé |
+- Audit : (1) le contraste de queue n'est pas spécifique à la face : sur w00 le rendu faux (AUC 0,49) garde S = 87
+  → ρ 1,33 malgré un écart d'AUC de 0,34 ; (2) le plancher compare des S entre volumes (0841 vs 1447) : non
+  transposable, il élimine mécaniquement tous les 1447 ; (3) pixels communs après érosion 17–39 % sur 1447.
+  Défaut de **méthode** (statistique sans label mal calibrée), pas de donnée.
+- Exploratoire (non concluant, contrôle échoué ; le chercheur a désormais vu ces ρ) : ρ > 1,5 dans le sens `flip`
+  pour les 3 segments rentrants et 1 témoin, ce qui irait vers la convention de publication (explication b de la revue
+  EXP-033 : ordre publié correct, signe radial faux) ; ne vaut pas preuve.
+- Cartes privées à l'aveugle (`vesuvius-work/runs/EXP-034/blind/`, clé séparée) non jugées : jugement humain
+  facultatif.
+- Rendus/inférences : 10 + 10 en ≈ 6 min, VRAM < 12 Go. Coût négligeable.

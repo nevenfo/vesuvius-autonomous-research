@@ -1,15 +1,18 @@
 # PROGRESS
 
 ## Phase actuelle
-Phase R (découvertes réelles), branche `ai/phase-d`. R1.1, R1.2, R1.4–R1.7 faits.
+Phase R (découvertes réelles), branche `ai/phase-d`. R1.1, R1.2, R1.4–R1.8 faits.
+
 
 ## Tâche actuelle
-R1.8 — vérité physique d'orientation par l'encre (H-039, EXP-034 préenregistré f2688e7, en exécution).
+R1.9 — vérité physique d'orientation par segments étiquetés à normale rentrante (EXP-035 à préenregistrer).
+
 
 ## Dernière tâche validée
-R1.7 / EXP-033 — classifieur recalibré (axe centroïde CT ; MAJ 0,9445, AMB 0,0672 par règle sur 0841 ×3 + out4) testé sur 18 segments PHerc1447 : **H-038 indéterminée** (n/N 0,556, k/n 0,90). Vérité 18/18 `flip` quel que soit le signe de normale → SV publié = rendu VC3D par défaut inversé (convention, déjà 3/3 sur 0841) : test non discriminant ; aucune application à 1218. Revue PASS.
+R1.8 / EXP-034 — face encrée par contraste de queue reader-v2-LO (flip vs noflip, 3 segments 1447 rentrants + 2 témoins) : **contrôle positif échoué → H-039 indéterminée** (0841 w00 ρ 1,33 < 1,5 malgré AUC 0,83 vs 0,49 ; plancher inter-volumes élimine tous les 1447). Exploratoire : ρ 1,8–3,1 vers `flip` sur les 3 rentrants. Avant : R1.7 / EXP-033, H-038 indéterminée (vérité 18/18 flip = convention de rendu), revue PASS.
 Validation :
-- `experiments/EXP-033/results.json` + README §Résultat/§Revue (préenregistrement 970dd25, exécution 7b251d5) ; `continuity-check.sh` OK.
+- `experiments/EXP-034/results.json` + README §Résultat ; `experiments/EXP-033/results.json` + §Revue ; `continuity-check.sh` OK.
+
 
 ## Décisions actives
 - Objectif = tout lire, technologie neutre ; métriques pixel = diagnostics ; mesures glyphe (`src/vesres/reading.py`), couverture (`src/vesres/coverage.py`).
@@ -25,13 +28,13 @@ Validation :
 - Aucune image d'encre, coordonnée de texte, transcription ou label publié. Prix : aucune éligibilité déclarée ; questions écrites prêtes (matrice §6).
 
 ## Blocage actif
-Aucun. Décisions humaines (non bloquantes) : M1.4 e-mail des commits ; envoi des questions L1.3/T1.2 ; annotateur P4.2.
+Aucun. Décisions humaines (non bloquantes) : jugement à l'aveugle des cartes EXP-034 (facultatif) ; M1.4 e-mail des commits ; envoi des questions L1.3/T1.2 ; annotateur P4.2.
 
 ## Fichiers / zones utiles
 - `plan.md` (phases X, V, W, P, T, R, Y), `docs/research-review-2026-11-27.md` (§4–7), `docs/hypotheses.md`, `experiments/registry.csv`
 - `experiments/EXP-02{2..9}/`, `experiments/EXP-03{0,1,2}/`, `src/vesres/{reading,coverage,eval_ink,watch}.py`
-- `experiments/EXP-033/{truth,orient}.py` ; cache tifxyz 1447 `vesuvius-work/cache/segments/PHerc1447/`
+- `experiments/EXP-033/{truth,orient}.py`, `experiments/EXP-034/{inkside.py,run.sh}` ; cartes à l'aveugle `vesuvius-work/runs/EXP-034/blind/` ; cache tifxyz 1447 `vesuvius-work/cache/segments/PHerc1447/`
 - Runs `vesuvius-work/runs/EXP-0{25,29,30,31,32,33}/` (EXP-031 : `p<i>/{seg,an,orientation.txt,fidelity.json,analysis.json}`) (EXP-029 valide : `flip/private/`) (graines, params, logs) ; références privées `vesuvius-work/refs/PHerc1667/`
 
 ## NEXT ACTION
-R1.8 — exécuter EXP-034 (préenregistré f2688e7) : `experiments/EXP-034/inkside.py` (rendus flip/noflip de 5 segments 1447, inférence reader-v2-LO, statistique S calibrée sur 0841 w00, verdict H-039), puis revue `scientific-reviewer` et consignation.
+R1.9 — préenregistrer EXP-035 (skill experiment-design) : lister les segments étiquetés publiés avec tifxyz (`docs/data/corpus_inventory.csv`), les classer avec `experiments/EXP-033/orient.py` (gradients sur sommets valides), puis pour les rentrants AUC reader-v2-LO contre labels en rendu flip vs noflip ; déclarer la contamination (ρ EXP-034 vus) et la parenté reader-v2.

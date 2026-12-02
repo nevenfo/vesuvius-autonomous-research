@@ -1,0 +1,69 @@
+{
+ "w00": {
+  "S_noflip": 87.237,
+  "S_flip": 115.598,
+  "rho": 1.325,
+  "decision": "indéterminé",
+  "n_valid": 7611143,
+  "valid_common_frac": 0.724
+ },
+ "S_default_0841": 87.237,
+ "segments": {
+  "20250502185519-auto_grown_20250502164303733": {
+   "S_noflip": 34.531,
+   "S_flip": 63.573,
+   "rho": 1.841,
+   "decision": "indéterminé",
+   "n_valid": 1341597,
+   "valid_common_frac": 0.304,
+   "group": "R"
+  },
+  "20250502184845-auto_grown_20250502164121265": {
+   "S_noflip": 39.466,
+   "S_flip": 74.629,
+   "rho": 1.891,
+   "decision": "indéterminé",
+   "n_valid": 2258010,
+   "valid_common_frac": 0.394,
+   "group": "R"
+  },
+  "20250502184201-auto_grown_20250502163549332": {
+   "S_noflip": 25.305,
+   "S_flip": 79.235,
+   "rho": 3.131,
+   "decision": "indéterminé",
+   "n_valid": 862082,
+   "valid_common_frac": 0.255,
+   "group": "R"
+  },
+  "20250502180748-auto_grown_20250502160748721": {
+   "S_noflip": 24.141,
+   "S_flip": 50.58,
+   "rho": 2.095,
+   "decision": "indéterminé",
+   "n_valid": 584317,
+   "valid_common_frac": 0.171,
+   "group": "T"
+  },
+  "20250502182142-auto_grown_20250502161324419": {
+   "S_noflip": 33.894,
+   "S_flip": 35.82,
+   "rho": 1.057,
+   "decision": "indéterminé",
+   "n_valid": 1459882,
+   "valid_common_frac": 0.28,
+   "group": "T"
+  }
+ },
+ "positive_control_passed": false,
+ "R_decisions": [
+  "indéterminé",
+  "indéterminé",
+  "indéterminé"
+ ],
+ "T_decisions": [
+  "indéterminé",
+  "indéterminé"
+ ],
+ "H-039": "indéterminée (contrôle positif échoué : arrêt, audit §9)"
+}
