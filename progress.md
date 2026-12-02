@@ -20,6 +20,7 @@ Validation :
 - Tests : `vesuvius-work/.venv` (pytest) ; inférence : `.venv-koine` (zarr 2).
 - Exploration sans quota, arbitrée à chaque revue ; génératif = statut max `Probable` ; I-002 suspendue.
 - Suspendus : K4/K5 ; opportuniste : N1.1 EXP-021.
+- Stack IA locale active (`CLAUDE.md`, `.claude/` : 3 skills, `scientific-reviewer`, règle `experiments/**`) ; chantier `docs/ai-stack/` (benchmark : `benchmark.md`). Écart de registre à traiter : Q1.1.
 - Aucune image d'encre, coordonnée de texte, transcription ou label publié. Prix : aucune éligibilité déclarée ; questions écrites prêtes (matrice §6).
 
 ## Blocage actif

@@ -571,3 +571,15 @@ E1, B3.
 - [x] F1.1 Registre `experiments/registry.csv`, manifestes par EXP, règle d'arrêt proportionnée (`docs/protocols/research-loop.md`).
 ### Validation
 Chaque EXP a manifeste, conclusion et lien vers hypothèse.
+
+# Phase Q — Intégrité des registres
+
+## Q1 — Cohérence des classes de référence et de la provenance
+### Objectif
+Aligner les classes R0–R4 du registre et le graphe de provenance sur `docs/protocols/independence.md`, avant toute nouvelle conclusion qui les cite (écart relevé par le benchmark de la stack, `docs/ai-stack/benchmark.md`).
+### Dépendances
+Aucune.
+### Tâches
+- [ ] Q1.1 `experiments/registry.csv` EXP-030 = R2 (README : labels « validation (revue, R2) ») alors que `independence.md` §2 déclare « R2 : aucune disponible » ; établir la provenance réelle des labels `validation` de PHerc0841 et corriger soit la ligne (avec section « Écarts » datée dans le README), soit le protocole. Contrôler toutes les lignes `ref_class` du registre ; ajouter à `docs/data/provenance.csv` l'arête reader-v2-LO `initialized_from` ink_9um s43 (EXP-018).
+### Validation
+`rg -n ",R2$" experiments/registry.csv` ne renvoie que des lignes conformes à `independence.md` §2 ; provenance contient l'arête ; `pytest tests -m "not network"` vert.
