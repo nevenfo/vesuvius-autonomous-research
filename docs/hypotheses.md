@@ -69,3 +69,4 @@ borner ce qui est physiquement lisible et à produire des références à vérit
 géométrie et des méthodes génératives), pas à générer des images de papyrus « plausibles » ; la prédiction directe de
 la géométrie existe déjà (prédictions de surface m7, lasagna) → réutilisée ; la reconstruction générative est
 suspendue jusqu'à ce qu'un simulateur permette de prouver que son incertitude est calibrée.
+| H-040 | Au moins un des 8 glyphes de PHerc1447 (w062, w058) scellés par le chercheur est reproduit par un détecteur figé jamais entraîné sur 1447 et identifié à l'aveugle comme la lettre scellée | reader-v2-LO sur SV publié vs reader-v4 (nul de boîtes aléatoires) ; 3 juges aveugles sur cartes officielles et sur nos cartes, contrôles de fond | PHerc1447 : 8 glyphes | C1 ∧ C2 ∧ C3 par glyphe | juges valides et 0 glyphe passant C2 ou C1 | faible (GPU < 15 min) | préenregistrée (EXP-037) |

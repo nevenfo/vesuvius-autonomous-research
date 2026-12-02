@@ -45,3 +45,20 @@ l'aveugle par un évaluateur indépendant (agent sans contexte, crops mêlés de
 ## 7. Veille consultée : 2026-12-02
 scrollprize.org/data_browser/PHerc1447, /PHerc0800, /PHerc1218, /prizes (First Letters : 10 lettres lisibles dans
 4 cm², éligibles dont 1218 et 0800 ; ne rien publier avant annonce officielle).
+
+## Résultat (2026-12-02, `survey.json`, préenregistrement f6f7853) — exploratoire
+24 segments, 139,6 cm² valides sur 1447 (18) et 12,6 cm² sur 0800 (6). Accord inter-modèles (Spearman blocs 64 px) :
+reader-v3|argus-v3 0,77–0,97 (lignées proches), reader-v4|autres 0,51–0,93, ink9um|autres 0,15–0,45 (ink9um diverge).
+**Zones candidates (critères §2 i–iv remplis)** — uniquement sur 1447 :
+| Segment | Zone (pleine rés., y×x) | Description |
+|---|---|---|
+| `20260928183145-w062` | y 2050–2950, x 1500–4400 | rangée de 4 formes nettes (coupe à hampe, Γ/Τ, Ο, Ι), reader-v4 + argus-v3 (+ ink9um partiel) ; ≥ 2 autres rangées au-dessus |
+| `20250702235910-auto_grown_…292` | même séquence que w062 (aperçu) | **seconde segmentation indépendante de la même zone physique** (juil. 2025) |
+| `20260928183143-w058` | y 2850–3750, x 500–4300 ; rangée médiane y ≈ 1700–2100 | rangées de formes Λ, α, Λ/Α… et « ΜΕ…Κ… » |
+| `20260928183144-w060` | rangées y ≈ 1700–3200 | formes de type lettre moins nettes |
+Aucune zone candidate sur 0800 (6) ni sur les 13 autres segments 1447 (motifs de fibres en grille, taches isolées ;
+ex. structure isolée en « Y » de `…025628` : pas de rangée). Contrôle miroir : Γ orienté vers la droite et rangées
+horizontales → rendu non miroir sur w062/w058.
+Veille du même jour : la communauté sait que 1447 montre du texte et publie des **masques d'encre** w058/w060 (HF
+`YoussefMoNader/ink-8um-pherc1447-surfaces`, sans identité de lettre) ; **aucune identification de lettre ni
+transcription publiée trouvée** (substack, data browser, 3 dépôts GitHub ; Discord non vérifiable).

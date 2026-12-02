@@ -1,0 +1,11 @@
+{"note": "Identifications du chercheur, scellées avant inférence reader-v2-LO et avant tout jugement aveugle (EXP-037 §2). Boîtes carrées 640 px centrées (cy, cx), pleine résolution 8,64 µm, grille du SV/prédiction publiés.",
+ "glyphs": [
+  {"id": "g1", "segment": "20260928183145-w062", "cy": 2470, "cx": 2000, "letter": "Ψ", "alt": ["Υ"]},
+  {"id": "g2", "segment": "20260928183145-w062", "cy": 2440, "cx": 3330, "letter": "Γ", "alt": ["Τ"]},
+  {"id": "g3", "segment": "20260928183145-w062", "cy": 2490, "cx": 3790, "letter": "Ο", "alt": ["Θ"]},
+  {"id": "g4", "segment": "20260928183145-w062", "cy": 2480, "cx": 4070, "letter": "Ι", "alt": []},
+  {"id": "g5", "segment": "20260928183143-w058", "cy": 3290, "cx": 2270, "letter": "Λ", "alt": ["Α"]},
+  {"id": "g6", "segment": "20260928183143-w058", "cy": 3300, "cx": 2770, "letter": "Α", "alt": []},
+  {"id": "g7", "segment": "20260928183143-w058", "cy": 3260, "cx": 3490, "letter": "Α", "alt": ["Λ", "Δ"]},
+  {"id": "g8", "segment": "20260928183143-w058", "cy": 3360, "cx": 960, "letter": "Ω", "alt": ["aucune"]}
+ ]}
