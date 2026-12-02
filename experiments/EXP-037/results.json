@@ -1,0 +1,194 @@
+{
+ "judges": {
+  "A_fable": {
+   "n_answers": 16,
+   "bg_false_letters_conf2": 0,
+   "valid": true
+  },
+  "A_opus": {
+   "n_answers": 16,
+   "bg_false_letters_conf2": 0,
+   "valid": true
+  },
+  "A_sonnet": {
+   "n_answers": 16,
+   "bg_false_letters_conf2": 0,
+   "valid": true
+  },
+  "B_fable": {
+   "n_answers": 16,
+   "bg_false_letters_conf2": 0,
+   "valid": true
+  },
+  "B_opus": {
+   "n_answers": 16,
+   "bg_false_letters_conf2": 0,
+   "valid": true
+  },
+  "B_sonnet": {
+   "n_answers": 16,
+   "bg_false_letters_conf2": 0,
+   "valid": true
+  }
+ },
+ "glyphs": {
+  "g1": {
+   "sealed": "Ψ",
+   "C1": true,
+   "r": 0.801,
+   "null_q99": 0.3017,
+   "votes_A": [
+    "Υ",
+    "Υ",
+    "Ω"
+   ],
+   "C2": false,
+   "votes_B": [
+    "aucune",
+    "aucune",
+    "Η"
+   ],
+   "C3": false,
+   "identified": false
+  },
+  "g2": {
+   "sealed": "Γ",
+   "C1": true,
+   "r": 0.8103,
+   "null_q99": 0.2693,
+   "votes_A": [
+    "Υ",
+    "Ν",
+    "aucune"
+   ],
+   "C2": false,
+   "votes_B": [
+    "Γ",
+    "Π",
+    "aucune"
+   ],
+   "C3": false,
+   "identified": false
+  },
+  "g3": {
+   "sealed": "Ο",
+   "C1": true,
+   "r": 0.7887,
+   "null_q99": 0.2598,
+   "votes_A": [
+    "Σ",
+    "Ε",
+    "Ο"
+   ],
+   "C2": false,
+   "votes_B": [
+    "Ε",
+    "Ε",
+    "aucune"
+   ],
+   "C3": false,
+   "identified": false
+  },
+  "g4": {
+   "sealed": "Ι",
+   "C1": true,
+   "r": 0.8463,
+   "null_q99": 0.2539,
+   "votes_A": [
+    "Ι",
+    "Ι",
+    "aucune"
+   ],
+   "C2": true,
+   "votes_B": [
+    "Υ",
+    "aucune",
+    "Ε"
+   ],
+   "C3": false,
+   "identified": false
+  },
+  "g5": {
+   "sealed": "Λ",
+   "C1": true,
+   "r": 0.8123,
+   "null_q99": 0.2789,
+   "votes_A": [
+    "Α",
+    "Α",
+    "Λ"
+   ],
+   "C2": false,
+   "votes_B": [
+    "Τ",
+    "Ζ",
+    "Ε"
+   ],
+   "C3": false,
+   "identified": false
+  },
+  "g6": {
+   "sealed": "Α",
+   "C1": true,
+   "r": 0.7506,
+   "null_q99": 0.2979,
+   "votes_A": [
+    "Χ",
+    "Χ",
+    "Χ"
+   ],
+   "C2": false,
+   "votes_B": [
+    "Ν",
+    "Χ",
+    "Ε"
+   ],
+   "C3": false,
+   "identified": false
+  },
+  "g7": {
+   "sealed": "Α",
+   "C1": true,
+   "r": 0.7927,
+   "null_q99": 0.2697,
+   "votes_A": [
+    "Λ",
+    "Λ",
+    "aucune"
+   ],
+   "C2": false,
+   "votes_B": [
+    "aucune",
+    "aucune",
+    "aucune"
+   ],
+   "C3": false,
+   "identified": false
+  },
+  "g8": {
+   "sealed": "Ω",
+   "C1": true,
+   "r": 0.8795,
+   "null_q99": 0.3193,
+   "votes_A": [
+    "Ψ",
+    "Ω",
+    "Ω"
+   ],
+   "C2": true,
+   "votes_B": [
+    "Ο",
+    "Ο",
+    "aucune"
+   ],
+   "C3": false,
+   "identified": false
+  }
+ },
+ "valid_judges": {
+  "A": 3,
+  "B": 3
+ },
+ "n_identified": 0,
+ "H-040": "indéterminée"
+}

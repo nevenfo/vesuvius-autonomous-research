@@ -76,3 +76,30 @@ aucun second jeu de juges ni re-sélection de glyphes sur les mêmes données.
 
 ## 10. Veille consultée : 2026-12-02
 Voir EXP-036 §Résultat (aucune identification publiée trouvée ; Discord non vérifié).
+
+## Écarts
+- 2026-12-02 : un agent juge **neuf par paquet** (6 sessions : A/B × opus, sonnet, fable) au lieu de 3 juges voyant les
+  deux paquets — plus strict (C2 et C3 indépendants), décidé avant toute réponse ; critères inchangés.
+- `score.py` exécuté avec `-I` : l'affichage console échoue (cp1252) après l'écriture de `results.json` ; sans effet.
+
+## Résultat (2026-12-02, `results.json`, `c1.json`, préenregistrement 8cc875d)
+**H-040 indéterminée** : 0 glyphe identifié (C1 ∧ C2 ∧ C3). Juges valides 3/3 par paquet (0 fausse lettre de
+confiance ≥ 2 sur 8 fonds, pour chacun des 6).
+| Glyphe | Scellé | C1 r (q99 nul) | Votes A (reader-v4) | C2 | Votes B (reader-v2-LO) | C3 |
+|---|---|---|---|---|---|---|
+| g1 w062 | Ψ (alt Υ) | 0,80 (0,30) ✔ | Υ, Υ, Ω | ✘ | aucune, aucune, Η | ✘ |
+| g2 w062 | Γ (alt Τ) | 0,81 (0,27) ✔ | Υ, Ν, aucune | ✘ | Γ, Π, aucune | ✘ |
+| g3 w062 | Ο (alt Θ) | 0,79 (0,26) ✔ | Σ, Ε, Ο | ✘ | Ε, Ε, aucune | ✘ |
+| g4 w062 | Ι | 0,85 (0,25) ✔ | Ι, Ι, aucune | ✔ | Υ, aucune, Ε | ✘ |
+| g5 w058 | Λ (alt Α) | 0,81 (0,28) ✔ | Α, Α, Λ | ✘ | Τ, Ζ, Ε | ✘ |
+| g6 w058 | Α | 0,75 (0,30) ✔ | Χ, Χ, Χ | ✘ | Ν, Χ, Ε | ✘ |
+| g7 w058 | Α (alt Λ, Δ) | 0,79 (0,27) ✔ | Λ, Λ, aucune | ✘ | aucune ×3 | ✘ |
+| g8 w058 | Ω | 0,88 (0,32) ✔ | Ψ, Ω, Ω | ✔ | Ο, Ο, aucune | ✘ |
+Attribution : (1) **C1 8/8** — un détecteur jamais entraîné sur 1447 reproduit chaque forme (r 0,75–0,88 vs nul
+max 0,47) : l'encre structurée n'est pas un artefact propre aux modèles officiels. (2) **C3 0/8** — défaut de
+**résolution du détecteur** (reader-v2-LO donne des taches ; descriptif : la seconde segmentation `…235910` ne montre
+qu'un Ο flou), pas absence de lettres. (3) **C2 2/8** — l'identification scellée d'un seul chercheur diverge souvent
+du consensus des juges, qui retombe sur les alternatives scellées (g1 Υ, g5 Α, g7 Λ) ou sur une autre lettre unanime
+(g6 Χ 3/3) : le maillon faible est l'identification individuelle, pas la lisibilité.
+Exploratoire (non concluant, critères non remplis) : consensus des juges A ≥ 2/3 sur g1 Υ, g4 Ι, g5 Α, g6 Χ, g7 Λ,
+g8 Ω → prédictions pour un panel de réplication indépendant (EXP-038).
