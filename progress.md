@@ -1,15 +1,15 @@
 # PROGRESS
 
 ## Phase actuelle
-Refonte du 2026-11-27 faite (S1, J1) + créativité intégrée (X1). Faits aujourd'hui : V1 (EXP-022), W1.1 (EXP-023), W2.1, W2.3 (EXP-025), P1, P2.1, P3.1, R1.1 (EXP-024), T1.1, Y1.1, E1.6, G3.4, K3.1 (EXP-026), X1.1–X1.2, X2.1 (EXP-027), X2.2 (EXP-028), R1.2 (EXP-029), R1.4 (EXP-030).
+Phase R (découvertes réelles), branche `ai/phase-d`. Refonte 2026-11-27 (S1, J1, X1) faite ; R1.1, R1.2, R1.4, R1.5 faits.
 
 ## Tâche actuelle
-R1.5 — étendre la surface propre sur PHerc1218 (≥ 40 cm², graines sur plusieurs spires et hauteurs) et y appliquer la chaîne d'encre validée.
+R1.6 — orientation locale des patchs EXP-031 à orientation ambiguë (p0, p2, p4, p7).
 
 ## Dernière tâche validée
-R1.4 / EXP-030 — contrôle positif du rendu propre sur PHerc0841 w00 : rendu VC3D par défaut = couches inversées (AUC 0,49) ; `--flip-normals` : ρ 0,948, AUC revue 0,825 vs 0,832 (SV publié) → H-035 soutenue (2e essai). R1.2 / EXP-029 refait avec flip : H-034 soutenue (ρ 0,372 vs nul 0,068), 3 taches sans trait, **aucune lettre candidate** sur 4,11 cm².
+R1.5 / EXP-031 — 9 graines 1218 + out4 : 46,35 cm² uniques, 1,32 h, fidélité médiane 0,71 < 0,85 → **H-036 réfutée** (R0, revue PASS). Aucune lettre candidate sur ≈ 27 cm² orientés nets ; p2/p7 orientation indéterminée (encre ininterprétable), p0/p4 ≈ 30 % de normales opposées. R1.3 non déclenché.
 Validation :
-- `experiments/EXP-030/results_flip.json`, `experiments/EXP-029/results_flip.json` ; `pytest tests -m "not network"` 31 verts ; `continuity-check.sh` OK.
+- `experiments/EXP-031/results.json`, README §Résultat/§Revue ; inspection privée de la planche (scratchpad, non versionnée) ; `continuity-check.sh` OK.
 
 ## Décisions actives
 - Objectif = tout lire, technologie neutre ; métriques pixel = diagnostics ; mesures glyphe (`src/vesres/reading.py`), couverture (`src/vesres/coverage.py`).
@@ -21,6 +21,7 @@ Validation :
 - Exploration sans quota, arbitrée à chaque revue ; génératif = statut max `Probable` ; I-002 suspendue.
 - Suspendus : K4/K5 ; opportuniste : N1.1 EXP-021.
 - Stack IA locale active (`CLAUDE.md`, `.claude/` : 3 skills, `scientific-reviewer`, règle `experiments/**`) ; chantier `docs/ai-stack/` (benchmark : `benchmark.md`). Écart de registre à traiter : Q1.1.
+- `vc_grow_seg_from_seed` a7d4f88 ignore `--segment-name` (tifxyz écrit dans `-t`) ; axe d'orientation 1218 = centroïde à z 11620 seulement (réserve EXP-031 §Revue 4).
 - Aucune image d'encre, coordonnée de texte, transcription ou label publié. Prix : aucune éligibilité déclarée ; questions écrites prêtes (matrice §6).
 
 ## Blocage actif
@@ -28,8 +29,8 @@ Aucun. Décisions humaines (non bloquantes) : M1.4 e-mail des commits ; envoi de
 
 ## Fichiers / zones utiles
 - `plan.md` (phases X, V, W, P, T, R, Y), `docs/research-review-2026-11-27.md` (§4–7), `docs/hypotheses.md`, `experiments/registry.csv`
-- `experiments/EXP-02{2..9}/`, `experiments/EXP-030/`, `src/vesres/{reading,coverage,eval_ink,watch}.py`
-- Runs `vesuvius-work/runs/EXP-0{25,29,30}/` (EXP-029 valide : `flip/private/`) (graines, params, logs) ; références privées `vesuvius-work/refs/PHerc1667/`
+- `experiments/EXP-02{2..9}/`, `experiments/EXP-03{0,1}/`, `src/vesres/{reading,coverage,eval_ink,watch}.py`
+- Runs `vesuvius-work/runs/EXP-0{25,29,30,31}/` (EXP-031 : `p<i>/{seg,an,orientation.txt,fidelity.json,analysis.json}`) (EXP-029 valide : `flip/private/`) (graines, params, logs) ; références privées `vesuvius-work/refs/PHerc1667/`
 
 ## NEXT ACTION
-R1.5 — EXP-031 préenregistré (graines `experiments/EXP-031/seeds.json`) : finir le téléchargement complet des normal-grids 1218 (`EXP-025/fetch_normal_grids.py … 3800 3800 11623 11700 32` → `vesuvius-work/cache/normal_grids/PHerc1218`), puis `bash experiments/EXP-031/run_all.sh`, `summarize.py`, inspection privée des zones et conclusion H-036.
+R1.6 — préenregistrer EXP-032 (skill experiment-design) : carte spatiale du signe de normale avec axe recalculé par tranche z + histogramme |cos| pour p0, p2, p4, p7 d'EXP-031 ; critère écrit avant pour « régions cohérentes » (rendu + inférence par région) vs exclusion ; descriptifs fidélité 4 vx et chevauchements dilatés 26-voisins.
