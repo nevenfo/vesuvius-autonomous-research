@@ -89,3 +89,30 @@ cette EXP. Aucun second essai sur les seuils.
 ## 10. Veille consultée : 2026-11-30
 villa PR #2449 (normales de sommet continues dans `vc_render_tifxyz`) absent de `a7d4f88` : sans effet sur l'ordre
 des couches à l'échelle d'une fenêtre ; PR #2556 (`--flip` agit sur les pixels, distinct de `--flip-normals`).
+
+## Résultat (2026-12-02, `results.json`, préenregistrement 970dd25, exécution 7b251d5)
+**H-038 indéterminée (intermédiaire), testée dans un seul sens ; le test ne discrimine pas. Aucune application à 1218.**
+- Calibration (axe = centroïde CT par tranche) : 0841 ×3 majorité 0,994–0,998, ambigus 0,004–0,017 ; `out4` 1,0 / 0
+  → `MAJ` 0,9445, `AMB` 0,0672 ; 4/4 uniformes + (le nouvel axe lève l'essentiel des ambiguïtés d'EXP-032 sur 0841).
+- PHerc1447 : 18 segments retenus par la règle S3 (15 attendus ; + w058/w060/w062). Vérité **18/18 `flip`**
+  (r_rev 0,94–0,99, corrélation centrale ≥ 0,95). Classes : 10 uniformes, 2 régions, 6 incohérents.
+  N = 18, n = 10 (n/N 0,556 < 0,60), k = 9 (k/n 0,90 ; Wilson 95 % inf. 0,60). Seule erreur : `…164303733`
+  (uniforme, normale rentrante 0,959) prédit `noflip`.
+- Contrôle négatif (axe décalé) : k/n moyen 0,52, n/N moyen 0,26 → passé selon §3.
+- Écarts : 18 segments au lieu de 15 (règle appliquée telle quelle ; sans les 3 ajoutés : 6/7, n/N 7/15, même verdict) ;
+  4 SV compressés blosc lus par `zarr.open_array` ; reprise réseau dans `orient.py` ; fenêtre de `…160708188` à 11,7 %
+  valides (sans elle 10/17, même verdict). Aucun n'altère la conclusion.
+
+## Revue (`scientific-reviewer`, 2026-12-02) : PASS
+1. Critique : vérité constante, y compris pour des normales nettement rentrantes (`…164303733`, `…164121265`,
+   `…163549332`) → le SV publié = rendu VC3D par défaut inversé, quel que soit le signe de la normale : c'est une
+   **convention de rendu** (déjà 3/3 sur 0841), pas une vérité géométrique. « Toujours flip » ferait 18/18 ; k/n ne
+   mesure que la part de normales sortantes.
+2. Critique : hypothèse auxiliaire (ordre publié physiquement correct) et classifieur incompatibles sur les segments
+   rentrants ; « vrai pour 0841 » ne repose que sur un segment étiqueté.
+3. Majeur : le contrôle négatif par axe lointain fait chuter la couverture mécaniquement ; peu diagnostique.
+4. Majeur : décision au bord (k/n = 0,90) ; pseudo-réplication (w058/w060/w062 voisins).
+5. Risque : gradients calculés avec sommets invalides (`EXP-032/signmap.py`) ; centroïde CT ≠ umbilicus.
+Conclusion admissible : ni le classifieur ni l'ordre publié ne sont validés physiquement ; deux explications restent
+ouvertes — (a) convention fixe par rapport au maillage + enroulements mixtes (ordre publié physiquement faux sur les
+segments rentrants) ; (b) enroulements homogènes, classifieur faussé (axe, bords). Expérience discriminante → R1.8.
