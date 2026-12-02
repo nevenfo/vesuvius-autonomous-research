@@ -4,7 +4,7 @@
 Phase R (découvertes réelles), branche `ai/phase-d`. R1.1, R1.2, R1.4, R1.5, R1.6 faits.
 
 ## Tâche actuelle
-R1.7 — classifieur d'orientation locale recalibré, avec contrôle positif indépendant.
+R1.7 — EXP-033 préenregistré (`970dd25`, H-038) ; contrôle positif indépendant = PHerc1447 (même scanner que 1218, 15 segments tifxyz + SV publiés).
 
 ## Dernière tâche validée
 R1.6 / EXP-032 — cartes de signe par blocs + axe par tranche : **contrôle positif échoué → H-037 indéterminée** (0841 ×3 : majorité 0,87–0,90 < seuil 0,90 ; contrôle par permutation non discriminant sur cartes quasi uniformes). Exploratoire : l'axe par tranche ne lève pas l'ambiguïté de p2/p7 ; p2/p4/p7 34–38 % de blocs ambigus → encre ininterprétable ; p0 à régions cohérentes. Avant : R1.5 / EXP-031, H-036 réfutée (fidélité 0,71 ; 46,35 cm² ; aucune lettre candidate sur ≈ 27 cm² orientés nets).
@@ -33,4 +33,4 @@ Aucun. Décisions humaines (non bloquantes) : M1.4 e-mail des commits ; envoi de
 - Runs `vesuvius-work/runs/EXP-0{25,29,30,31,32}/` (EXP-031 : `p<i>/{seg,an,orientation.txt,fidelity.json,analysis.json}`) (EXP-029 valide : `flip/private/`) (graines, params, logs) ; références privées `vesuvius-work/refs/PHerc1667/`
 
 ## NEXT ACTION
-R1.7 — préenregistrer EXP-033 (skill experiment-design) : choisir un rouleau publié ≠ 0841 avec tifxyz + surface-volume publiés (inventaire `docs/data/corpus_inventory.csv`), fixer seuils de majorité/ambigus sur 0841 ×3 + out4 et un contrôle négatif par décalage spatial, puis contrôle positif indépendant (orientation vérifiée par rendu flip/non-flip vs SV publié) avant d'appliquer `experiments/EXP-032/signmap.py` modifié à p0–p8.
+R1.7 — exécuter EXP-033 (préenregistré 970dd25) : `experiments/EXP-033/truth.py` (vérité PHerc1447, rendu VC3D par défaut vs SV publié) puis `orient.py` (calibration par règle, contrôle négatif axe décalé, décision H-038), consigner résultats + revue `scientific-reviewer`.
